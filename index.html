@@ -24,8 +24,10 @@ layout: null
     <link rel="canonical" href="{{ site.url }}{{ page.url | default: '/' }}">
     <link rel="icon" href="{{ '/assets/img/seminar-mark.svg' | relative_url }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="page">
       <aside class="sidebar" aria-label="Site navigation">
         <a class="brand" href="#overview">
@@ -35,34 +37,54 @@ layout: null
             <span>Junior Seminar</span>
           </span>
         </a>
-        <nav class="nav">
+        <nav class="nav" aria-label="Main navigation">
           <a href="#schedule">Schedule</a>
           <a href="#propose">Propose a talk</a>
           <a href="#organizers">Organizers</a>
         </nav>
       </aside>
 
-      <main class="content">
-        <section class="hero" id="overview">
-          <div class="institution-logos" aria-label="Institution logos">
-            <a href="https://crest.science/" aria-label="CREST">
-              <img src="{{ '/assets/img/crest-logo.png' | relative_url }}" alt="CREST">
-            </a>
-            <a href="https://www.ensae.fr/" aria-label="ENSAE Paris">
-              <img src="{{ '/assets/img/ensae-logo.png' | relative_url }}" alt="ENSAE Paris and Institut Polytechnique de Paris">
-            </a>
+      <main class="content" id="main-content" tabindex="-1">
+        <section class="intro" id="overview">
+          <div class="intro-heading">
+            <div class="institution-logos" aria-label="Institution logos">
+              <a href="https://crest.science/" aria-label="CREST">
+                <img src="{{ '/assets/img/crest-logo.png' | relative_url }}" alt="CREST">
+              </a>
+              <a href="https://www.ensae.fr/" aria-label="ENSAE Paris">
+                <img src="{{ '/assets/img/ensae-logo.png' | relative_url }}" alt="ENSAE Paris and Institut Polytechnique de Paris">
+              </a>
+            </div>
+            <span class="academic-year">{{ seminar.meta.academic_year }}</span>
           </div>
-          <div class="kicker">CREST · Statistics</div>
           <h1>{{ seminar.meta.title }}</h1>
           <p>{{ seminar.meta.subtitle }}</p>
 
           {% if next_session %}
-          <div class="notice">
-            <span class="notice-label">{{ seminar.meta.status }} · {{ seminar.meta.academic_year }}</span>
-            <strong><time datetime="{{ next_session.date }}">{{ next_session.date | date: '%A, %B %-d, %Y' }}</time></strong>
-            <p>{{ seminar.meta.time }} · {{ next_session.speaker | escape }} · Room {{ next_session.room }}</p>
-            <p class="notice-talk">{{ next_session.title | escape }}</p>
-          </div>
+            {% assign next_key = next_session.date | append: '-' | append: next_session.speaker | slugify %}
+            <section class="next-session" aria-labelledby="next-session-title">
+              <div class="next-session-date">
+                <span class="section-label">{{ seminar.meta.status }}</span>
+                <time datetime="{{ next_session.date }}">{{ next_session.date | date: '%A, %-d %B %Y' }}</time>
+              </div>
+              <div class="next-session-body">
+                <p class="next-session-speaker">{{ next_session.speaker | escape }}</p>
+                <h2 id="next-session-title">{{ next_session.title | escape }}</h2>
+                <dl class="next-session-meta">
+                  <div>
+                    <dt>Time</dt>
+                    <dd>{{ seminar.meta.time }}</dd>
+                  </div>
+                  <div>
+                    <dt>Room</dt>
+                    <dd>{{ next_session.room | escape }}{% if next_session.room_note %}<span class="room-note">{{ next_session.room_note | escape }}</span>{% endif %}</dd>
+                  </div>
+                </dl>
+                {% if next_session.abstract and next_session.abstract != 'To be announced' %}
+                  <a class="abstract-link" href="#abstract-{{ next_key }}">Read abstract</a>
+                {% endif %}
+              </div>
+            </section>
           {% endif %}
 
           <dl class="facts">
@@ -98,13 +120,13 @@ layout: null
               {% if upcoming_sessions.size > 0 %}
                 <div class="schedule-group" data-period="upcoming">
                   <h4>Upcoming sessions</h4>
-                  {% include session-table.html sessions=upcoming_sessions label='Upcoming sessions' year=block.year %}
+                  {% include session-list.html sessions=upcoming_sessions label='Upcoming sessions' year=block.year %}
                 </div>
               {% endif %}
               {% if past_sessions.size > 0 %}
                 <div class="schedule-group" data-period="past">
                   <h4>Past sessions</h4>
-                  {% include session-table.html sessions=past_sessions label='Past sessions' year=block.year %}
+                  {% include session-list.html sessions=past_sessions label='Past sessions' year=block.year %}
                 </div>
               {% endif %}
             {% else %}
@@ -123,10 +145,7 @@ layout: null
           </div>
           <p class="proposal-invitation">{{ seminar.submission.invitation }}</p>
           <div class="callout">
-            <div>
-              <strong>{{ seminar.submission.title }}</strong>
-              <p>{{ seminar.submission.text }}</p>
-            </div>
+            <p>{{ seminar.submission.text }}</p>
             {% if seminar.links.proposal_form %}
               <a class="button-link" href="{{ seminar.links.proposal_form }}" target="_blank" rel="noopener">Submit a proposal</a>
             {% endif %}
@@ -137,9 +156,8 @@ layout: null
         <section class="section" id="organizers">
           <div class="section-head">
             <h2>Organizers</h2>
-            <p>The seminar is coordinated by PhD students at CREST-ENSAE.</p>
           </div>
-          <ul class="grid-list organizer-list">
+          <ul class="organizer-list" role="list">
             {% for person in seminar.organizers %}
               <li class="person">
                 <div class="person-heading">
@@ -163,7 +181,7 @@ layout: null
             {% endfor %}
           </ul>
           <p class="section-note">
-            For questions about the seminar, contact one of the organizers.
+            To join the mailing list, email one of the organizers.
           </p>
         </section>
 

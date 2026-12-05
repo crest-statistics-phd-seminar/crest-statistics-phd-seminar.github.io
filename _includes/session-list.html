@@ -1,0 +1,33 @@
+<ol class="session-list" role="list" aria-label="{{ include.label }} {{ include.year }}">
+  {% for session in include.sessions %}
+    {% assign session_key = session.date | append: '-' | append: session.speaker | slugify %}
+    <li class="session" id="session-{{ session_key }}" data-date="{{ session.date }}">
+      <div class="session-when">
+        <time class="session-date" datetime="{{ session.date }}">{{ session.date | date: '%a, %-d %b' }}<span>{{ session.date | date: '%Y' }}</span></time>
+        <span class="session-time">{{ site.data.seminar.meta.time }}</span>
+      </div>
+      <article class="session-body" aria-labelledby="title-{{ session_key }}">
+        <p class="session-speaker">{{ session.speaker | escape }}</p>
+        <h5 class="session-title" id="title-{{ session_key }}">
+          {% if session.url %}
+            <a href="{{ session.url }}">{{ session.title | escape }}</a>
+          {% else %}
+            {{ session.title | escape }}
+          {% endif %}
+        </h5>
+        <p class="session-room">
+          <span>Room {{ session.room | escape }}</span>
+          {% if session.room_note %}<span class="room-note">({{ session.room_note | escape }})</span>{% endif %}
+        </p>
+        {% if session.abstract and session.abstract != 'To be announced' %}
+          <details class="session-abstract" id="abstract-{{ session_key }}">
+            <summary>Abstract</summary>
+            <p>{{ session.abstract | escape }}</p>
+          </details>
+        {% elsif session.abstract %}
+          <p class="abstract-pending">Abstract to be announced.</p>
+        {% endif %}
+      </article>
+    </li>
+  {% endfor %}
+</ol>

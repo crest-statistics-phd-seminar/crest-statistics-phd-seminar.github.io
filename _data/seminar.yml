@@ -76,7 +76,8 @@ schedule:
           missingness structure governs statistical efficiency. Finally, we illustrate the
           performance and robustness of the proposed estimators through simulation studies
           and an application to real data.
-        room: "3049 (to be confirmed)"
+        room: "3049"
+        room_note: To be confirmed
       - date: "2027-01-11"
         speaker: Ilyes Hammouda
         title: Adaptive confidence intervals for mean estimation
@@ -95,4 +96,33 @@ schedule:
           optimal length that are fully adaptive to the unknown variance. Numerical
           experiments confirm that our approach maintains nominal coverage even in
           asymmetric and heavy-tailed regimes where other existing methods fail.
-        room: TBA
+        room: "3049"
+        room_note: To be confirmed
+      - date: "2027-01-25"
+        speaker: Antoine Roche
+        title: Finite sample behavior of the maximum likelihood estimator in the Poisson model under Gaussian design
+        abstract: >-
+          We study the maximum likelihood estimator (MLE) of the coefficient β∗ in
+          well-specified Poisson regression with Gaussian design, in a non-asymptotic
+          framework where the dimension d and the signal strength ‖β∗‖ may grow with the
+          sample size n. In the classical asymptotic theory, the MLE satisfies several
+          equivalent forms of the Wilks phenomenon: the squared distance between β̂ₙ and
+          β∗, measured either in the metric of the expected Fisher information or in the
+          metric of the observed information, and the likelihood ratio statistic, are all
+          of order d/n and asymptotically χ²(d)/n. We show that in Poisson regression these
+          statements become valid at very different sample sizes. The MLE exists with high
+          probability if and only if n ≳ d. The version in the population metric,
+          equivalently the excess risk, and the likelihood ratio version hold at the rate
+          d/n as soon as n ≳ d exp(‖β∗‖²/2) up to subexponential factors, which is linear
+          in d for a fixed signal strength, and this threshold is necessary for the excess
+          risk. The versions in the metrics of the observed information, which underlie
+          confidence regions, hold at the rate d/n under the same condition, and moreover
+          as soon as n ≳ d² up to logarithmic factors, uniformly in the signal strength.
+          Below the threshold d exp(‖β∗‖²/2), we show that the excess risk is of order
+          (d/n)/Φ(√(2 log(n/d)) − ‖β∗‖), which interpolates between the intermediate and
+          the large sample size regimes. The proofs rely on an analysis of the MLE
+          conditionally on the design, in the metric of the observed information, and on
+          two PAC-Bayesian inequalities for sub-Gamma random vectors and matrices, of
+          independent interest. This is joint work with Matthieu Lerasle.
+        room: "3049"
+        room_note: To be confirmed

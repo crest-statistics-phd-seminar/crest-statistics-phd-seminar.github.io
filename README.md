@@ -23,6 +23,9 @@ schedule:
         abstract: "Optional short abstract."
 ```
 
+Use `room_note: "To be confirmed"` when a room is provisional. Each talk and
+abstract has a stable link based on its date and speaker name.
+
 ## Local preview
 
 ```sh
