@@ -104,7 +104,7 @@ schedule:
         abstract: >-
           We study the maximum likelihood estimator (MLE) of the coefficient β∗ in
           well-specified Poisson regression with Gaussian design, in a non-asymptotic
-          framework where the dimension d and the signal strength ‖β∗‖ may grow with the
+          framework where the dimension d and the signal strength $\|\beta^\star\|$ may grow with the
           sample size n. In the classical asymptotic theory, the MLE satisfies several
           equivalent forms of the Wilks phenomenon: the squared distance between β̂ₙ and
           β∗, measured either in the metric of the expected Fisher information or in the
@@ -126,3 +126,12 @@ schedule:
           independent interest. This is joint work with Matthieu Lerasle.
         room: "3049"
         room_note: To be confirmed
+
+      - date: "2027-02-21"
+        speaker: Kessang Flamand
+        title: Functional Central Limit Theorems for Stochastic Gradient Descent
+        abstract: >-
+          We study the asymptotic shape of the trajectories of stochastic gradient descent (SGD) applied to a convex objective function. We establish functional central limit theorems (FCLT) under weaker regularity assumptions than those commonly imposed in the literature. FCLTs characterize the long-term fluctuations of SGD around the minimizer by providing a diffusion limit for the rescaled trajectories. They apply to nonsmooth settings such as robust location estimation, including geometric median estimation. We consider different variants of SGD associated to different sequence of step-sizes, as well as their Polyak–Ruppert averaged versions. Our results allow us to compare the asymptotic temporal correlations of the trajectories of these variants of SGD.
+        room: "3049"
+        room_note: To be confirmed
+
