@@ -56,7 +56,7 @@ schedule:
         title: Online estimation of the geometric median with missing coordinates
         abstract: >-
           We consider the online estimation of the geometric median of a random vector in
-          ℝᵈ when observations are subject to missing coordinates. Extending complete-data
+          $\mathbb{R}^d$ when observations are subject to missing coordinates. Extending complete-data
           stochastic approximation strategies to the incomplete-data setting is non-trivial:
           imputation-based schemes generally introduce estimation bias, while orthogonal
           projection onto the observed coordinates can compromise the identifiability,
@@ -69,7 +69,7 @@ schedule:
           parameter. Under these assumptions, we prove the almost sure consistency of both
           the recursive estimator and its Polyak–Ruppert averaged counterpart. Furthermore,
           we establish higher-order moment bounds to control nonlinear remainder terms,
-          derive explicit non-asymptotic L² convergence rates, and prove the asymptotic
+          derive explicit non-asymptotic $L^2$ convergence rates, and prove the asymptotic
           normality of the averaged estimator. These results hold without assuming twice
           differentiability or local strong convexity of the objective function. We also
           provide an explicit characterization of its asymptotic covariance matrix, highlighting how the
@@ -83,9 +83,9 @@ schedule:
         title: Adaptive confidence intervals for mean estimation
         abstract: >-
           We investigate the problem of uncertainty quantification in the mean estimation
-          framework. Given an i.i.d. sample from a distribution with unknown mean μ and
-          variance σ², we want to construct an estimator μ̂ₙ and provide a computable and
-          size-optimal upper bound for the error |μ̂ₙ − μ|. While estimators possessing
+          framework. Given an i.i.d. sample from a distribution with unknown mean $\mu$ and
+          variance $\sigma^2$, we want to construct an estimator $\hat{\mu}_n$ and provide a computable and
+          size-optimal upper bound for the error $|\hat{\mu}_n - \mu|$. While estimators possessing
           strong deviation guarantees are well known, no data-dependent non-asymptotic
           upper bounds for their performance exist in general. We show that this gap can
           be bridged by introducing a parameter that characterizes the "effective sample
@@ -102,24 +102,24 @@ schedule:
         speaker: Antoine Roche
         title: Finite sample behavior of the maximum likelihood estimator in the Poisson model under Gaussian design
         abstract: >-
-          We study the maximum likelihood estimator (MLE) of the coefficient β∗ in
+          We study the maximum likelihood estimator (MLE) of the coefficient $\beta^\star$ in
           well-specified Poisson regression with Gaussian design, in a non-asymptotic
-          framework where the dimension d and the signal strength $\|\beta^\star\|$ may grow with the
-          sample size n. In the classical asymptotic theory, the MLE satisfies several
-          equivalent forms of the Wilks phenomenon: the squared distance between β̂ₙ and
-          β∗, measured either in the metric of the expected Fisher information or in the
+          framework where the dimension $d$ and the signal strength $\|\beta^\star\|$ may grow with the
+          sample size $n$. In the classical asymptotic theory, the MLE satisfies several
+          equivalent forms of the Wilks phenomenon: the squared distance between $\hat{\beta}_n$ and
+          $\beta^\star$, measured either in the metric of the expected Fisher information or in the
           metric of the observed information, and the likelihood ratio statistic, are all
-          of order d/n and asymptotically χ²(d)/n. We show that in Poisson regression these
+          of order $d/n$ and asymptotically $\chi^2(d)/n$. We show that in Poisson regression these
           statements become valid at very different sample sizes. The MLE exists with high
-          probability if and only if n ≳ d. The version in the population metric,
+          probability if and only if $n \gtrsim d$. The version in the population metric,
           equivalently the excess risk, and the likelihood ratio version hold at the rate
-          d/n as soon as n ≳ d exp(‖β∗‖²/2) up to subexponential factors, which is linear
-          in d for a fixed signal strength, and this threshold is necessary for the excess
+          $d/n$ as soon as $n \gtrsim d \exp(\|\beta^\star\|^2/2)$ up to subexponential factors, which is linear
+          in $d$ for a fixed signal strength, and this threshold is necessary for the excess
           risk. The versions in the metrics of the observed information, which underlie
-          confidence regions, hold at the rate d/n under the same condition, and moreover
-          as soon as n ≳ d² up to logarithmic factors, uniformly in the signal strength.
-          Below the threshold d exp(‖β∗‖²/2), we show that the excess risk is of order
-          (d/n)/Φ(√(2 log(n/d)) − ‖β∗‖), which interpolates between the intermediate and
+          confidence regions, hold at the rate $d/n$ under the same condition, and moreover
+          as soon as $n \gtrsim d^2$ up to logarithmic factors, uniformly in the signal strength.
+          Below the threshold $d \exp(\|\beta^\star\|^2/2)$, we show that the excess risk is of order
+          $\frac{d/n}{\Phi\!\left(\sqrt{2\log(n/d)} - \|\beta^\star\|\right)}$, which interpolates between the intermediate and
           the large sample size regimes. The proofs rely on an analysis of the MLE
           conditionally on the design, in the metric of the observed information, and on
           two PAC-Bayesian inequalities for sub-Gamma random vectors and matrices, of
@@ -127,7 +127,7 @@ schedule:
         room: "3049"
         room_note: To be confirmed
 
-      - date: "2027-02-21"
+      - date: "2027-02-22"
         speaker: Kessang Flamand
         title: Functional Central Limit Theorems for Stochastic Gradient Descent
         abstract: >-
