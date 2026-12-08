@@ -26,6 +26,21 @@ schedule:
 Use `room_note: "To be confirmed"` when a room is provisional. Each talk and
 abstract has a stable link based on its date and speaker name.
 
+### Mathematical formulas
+
+Titles and abstracts support LaTeX through MathJax (loaded from jsDelivr).
+Use `$...$` or `\(...\)` for inline formulas, and `$$...$$` or `\[...\]`
+for centered equations. For example:
+
+```yml
+abstract: >-
+  The signal strength $\|\beta^\star\|$ may grow with the sample size.
+  We obtain the bound $$\mathbb{E}[\|X\|^2] \leq C.$$
+```
+
+Use a YAML block (`>-`, as above) or single quotes for text containing LaTeX.
+Double-quoted YAML strings interpret backslashes as escape sequences.
+
 ## Local preview
 
 ```sh
