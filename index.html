@@ -116,6 +116,9 @@ layout: null
           <div class="session-notes">
             <p>{{ seminar.meta.scheduling_note }}</p>
             <p>{{ seminar.meta.lunch_note }}</p>
+            {% if seminar.links.whatsapp_community %}
+              <p><a href="{{ seminar.links.whatsapp_community | escape }}" target="_blank" rel="noopener noreferrer">Join our WhatsApp community</a> to be notified of new talks and other updates.</p>
+            {% endif %}
           </div>
         </section>
 
