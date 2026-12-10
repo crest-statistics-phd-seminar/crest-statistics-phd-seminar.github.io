@@ -72,9 +72,9 @@ layout: null
           <h1>{{ seminar.meta.title }}</h1>
           <p>{{ seminar.meta.subtitle }}</p>
 
-          {% if next_session %}
+          {% if all_sessions.size > 0 %}
             {% assign next_key = next_session.date | append: '-' | append: next_session.speaker | slugify %}
-            <section class="next-session" aria-labelledby="next-session-title">
+            <section class="next-session" aria-labelledby="next-session-title" data-session-id="{% if next_session %}session-{{ next_key }}{% endif %}"{% unless next_session %} hidden{% endunless %}>
               <div class="next-session-date">
                 <span class="section-label">{{ seminar.meta.status }}</span>
                 <time datetime="{{ next_session.date }}">{{ next_session.date | date: '%A, %-d %B %Y' }}</time>
@@ -92,9 +92,7 @@ layout: null
                     <dd>{{ next_session.room | escape }}{% if next_session.room_note %}<span class="room-note">{{ next_session.room_note | escape }}</span>{% endif %}</dd>
                   </div>
                 </dl>
-                {% if next_session.abstract and next_session.abstract != 'To be announced' %}
-                  <a class="abstract-link" href="#abstract-{{ next_key }}">Read abstract</a>
-                {% endif %}
+                <a class="abstract-link" href="{% if next_session %}#abstract-{{ next_key }}{% else %}#schedule{% endif %}"{% unless next_session.abstract and next_session.abstract != 'To be announced' %} hidden{% endunless %}>Read abstract</a>
               </div>
             </section>
           {% endif %}
@@ -116,13 +114,17 @@ layout: null
           <div class="session-notes">
             <p>{{ seminar.meta.scheduling_note }}</p>
             <p>{{ seminar.meta.lunch_note }}</p>
+          </div>
+          <div class="updates" role="group" aria-labelledby="updates-label">
+            <span class="updates-label" id="updates-label">Stay updated</span>
+            <span>To join the mailing list, email {{ seminar.meta.contact_name | escape }}.</span>
             {% if seminar.links.whatsapp_community %}
-              <p><a href="{{ seminar.links.whatsapp_community | escape }}" target="_blank" rel="noopener noreferrer">Join our WhatsApp community</a> to be notified of new talks and other updates.</p>
+              <a href="{{ seminar.links.whatsapp_community | escape }}" target="_blank" rel="noopener noreferrer">WhatsApp group</a>
             {% endif %}
           </div>
         </section>
 
-        <section class="section" id="schedule">
+        <section class="section" id="schedule" data-timezone="{{ site.timezone }}" data-session-end="{{ seminar.meta.time | split: '-' | last | strip }}">
           <div class="section-head">
             <h2>Schedule</h2>
             <p>{{ seminar.meta.format }} Two shorter talks can share a session.</p>
@@ -130,26 +132,24 @@ layout: null
           {% for block in seminar.schedule %}
             {% assign upcoming_sessions = block.sessions | where_exp: 'session', 'session.date >= today' | sort: 'date' %}
             {% assign past_sessions = block.sessions | where_exp: 'session', 'session.date < today' | sort: 'date' | reverse %}
-            <h3>{{ block.year }}</h3>
-            {% if block.sessions and block.sessions.size > 0 %}
-              {% if upcoming_sessions.size > 0 %}
-                <div class="schedule-group" data-period="upcoming">
+            <div class="schedule-year" data-year="{{ block.year }}">
+              <h3>{{ block.year }}</h3>
+              {% if block.sessions and block.sessions.size > 0 %}
+                <div class="schedule-group" data-period="upcoming"{% if upcoming_sessions.size == 0 %} hidden{% endif %}>
                   <h4>Upcoming sessions</h4>
                   {% include session-list.html sessions=upcoming_sessions label='Upcoming sessions' year=block.year %}
                 </div>
-              {% endif %}
-              {% if past_sessions.size > 0 %}
-                <div class="schedule-group" data-period="past">
+                <div class="schedule-group" data-period="past"{% if past_sessions.size == 0 %} hidden{% endif %}>
                   <h4>Past sessions</h4>
                   {% include session-list.html sessions=past_sessions label='Past sessions' year=block.year %}
                 </div>
+              {% else %}
+                <div class="empty-state">
+                  <strong>Program in preparation</strong>
+                  <p>Titles, speakers, rooms, and abstracts will be added as talks are confirmed.</p>
+                </div>
               {% endif %}
-            {% else %}
-              <div class="empty-state">
-                <strong>Program in preparation</strong>
-                <p>Titles, speakers, rooms, and abstracts will be added as talks are confirmed.</p>
-              </div>
-            {% endif %}
+            </div>
           {% endfor %}
         </section>
 
@@ -195,9 +195,6 @@ layout: null
               </li>
             {% endfor %}
           </ul>
-          <p class="section-note">
-            To join the mailing list, email one of the organizers.
-          </p>
         </section>
 
         <footer class="footer">

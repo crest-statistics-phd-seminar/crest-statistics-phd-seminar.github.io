@@ -7,8 +7,10 @@ Website for the CREST Statistics Junior Seminar.
 Talks, organizers, and practical information are stored in `_data/seminar.yml`.
 
 Use ISO dates (`YYYY-MM-DD`) for sessions. The next session and the upcoming/past
-lists are calculated when Jekyll builds the site, using the Europe/Paris timezone.
-Rebuild the site after a session to refresh these lists.
+lists update in the browser using the Europe/Paris timezone. Sessions move to the
+past when the time range in `meta.time` ends. The page checks again every minute
+and when returning to the tab, without needing a new publication.
+Jekyll also renders the full program at build time as a fallback without JavaScript.
 
 To add a talk, add an entry under the relevant academic year:
 
@@ -19,12 +21,12 @@ schedule:
       - date: "2026-11-09"
         speaker: "Firstname Lastname"
         title: "Talk title"
-        room: "ENSAE, room TBA"
+        room: "3049"
         abstract: "Optional short abstract."
 ```
 
-Use `room_note: "To be confirmed"` when a room is provisional. Each talk and
-abstract has a stable link based on its date and speaker name.
+Sessions take place in room 3049. Each talk and abstract has a stable link based
+on its date and speaker name.
 
 ### Mathematical formulas
 

@@ -1,7 +1,7 @@
 <ol class="session-list" role="list" aria-label="{{ include.label }} {{ include.year }}">
   {% for session in include.sessions %}
     {% assign session_key = session.date | append: '-' | append: session.speaker | slugify %}
-    <li class="session" id="session-{{ session_key }}" data-date="{{ session.date }}">
+    <li class="session" id="session-{{ session_key }}" data-date="{{ session.date }}" data-title="{{ session.title | escape }}">
       <div class="session-when">
         <time class="session-date" datetime="{{ session.date }}">{{ session.date | date: '%a, %-d %b' }}<span>{{ session.date | date: '%Y' }}</span></time>
         <span class="session-time">{{ site.data.seminar.meta.time }}</span>
