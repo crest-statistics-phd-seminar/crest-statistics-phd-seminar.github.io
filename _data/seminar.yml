@@ -125,6 +125,12 @@ schedule:
           independent interest. This is joint work with Matthieu Lerasle.
         room: "3049"
 
+      - date: "2027-02-08"
+        speaker: To be announced
+        title: To be announced
+        abstract: To be announced
+        room: "3049"
+
       - date: "2027-02-22"
         speaker: Kessang Flamand
         title: Functional Central Limit Theorems for Stochastic Gradient Descent
@@ -132,3 +138,14 @@ schedule:
           We study the asymptotic shape of the trajectories of stochastic gradient descent (SGD) applied to a convex objective function. We establish functional central limit theorems (FCLT) under weaker regularity assumptions than those commonly imposed in the literature. FCLTs characterize the long-term fluctuations of SGD around the minimizer by providing a diffusion limit for the rescaled trajectories. They apply to nonsmooth settings such as robust location estimation, including geometric median estimation. We consider different variants of SGD associated to different sequence of step-sizes, as well as their Polyak–Ruppert averaged versions. Our results allow us to compare the asymptotic temporal correlations of the trajectories of these variants of SGD.
         room: "3049"
 
+      - date: "2027-03-08"
+        speaker: Mael Duverger
+        title: To be announced
+        abstract: To be announced
+        room: "3049"
+
+      - date: "2027-03-22"
+        speaker: To be announced
+        title: To be announced
+        abstract: To be announced
+        room: "3049"
