@@ -49,7 +49,9 @@
     const date = nextSession.querySelector('time');
     date.dateTime = next.dataset.date;
     date.textContent = sessionDate.format(new Date(`${next.dataset.date}T12:00:00Z`));
-    nextSession.querySelector('.next-session-speaker').textContent = next.querySelector('.session-speaker').textContent.trim();
+    nextSession.querySelector('.next-session-speaker').replaceChildren(
+      ...Array.from(next.querySelector('.session-speaker').childNodes, (node) => node.cloneNode(true))
+    );
     const title = nextSession.querySelector('h2');
     window.MathJax?.typesetClear?.([title]);
     title.textContent = next.dataset.title;

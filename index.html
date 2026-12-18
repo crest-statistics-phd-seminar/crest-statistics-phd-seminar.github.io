@@ -73,14 +73,15 @@ layout: null
           <p>{{ seminar.meta.subtitle }}</p>
 
           {% if all_sessions.size > 0 %}
-            {% assign next_key = next_session.date | append: '-' | append: next_session.speaker | slugify %}
+            {% assign next_slug = next_session.slug | default: next_session.speaker | slugify %}
+            {% assign next_key = next_session.date | append: '-' | append: next_slug %}
             <section class="next-session" aria-labelledby="next-session-title" data-session-id="{% if next_session %}session-{{ next_key }}{% endif %}"{% unless next_session %} hidden{% endunless %}>
               <div class="next-session-date">
                 <span class="section-label">{{ seminar.meta.status }}</span>
                 <time datetime="{{ next_session.date }}">{{ next_session.date | date: '%A, %-d %B %Y' }}</time>
               </div>
               <div class="next-session-body">
-                <p class="next-session-speaker">{{ next_session.speaker | escape }}</p>
+                <p class="next-session-speaker">{{ next_session.speaker | escape }}{% if next_session.affiliation %} <span class="speaker-affiliation">({{ next_session.affiliation | escape }})</span>{% endif %}</p>
                 <h2 id="next-session-title">{{ next_session.title | escape }}</h2>
                 <dl class="next-session-meta">
                   <div>

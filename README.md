@@ -27,6 +27,8 @@ schedule:
 
 Sessions take place in room 3049. Each talk and abstract has a stable link based
 on its date and speaker name.
+Store the institution in `affiliation`, separately from the speaker's name.
+An optional `slug` preserves an existing link if the speaker's name is corrected.
 
 ### Mathematical formulas
 

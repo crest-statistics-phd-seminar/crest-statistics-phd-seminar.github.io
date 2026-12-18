@@ -1,13 +1,14 @@
 <ol class="session-list" role="list" aria-label="{{ include.label }} {{ include.year }}">
   {% for session in include.sessions %}
-    {% assign session_key = session.date | append: '-' | append: session.speaker | slugify %}
+    {% assign speaker_slug = session.slug | default: session.speaker | slugify %}
+    {% assign session_key = session.date | append: '-' | append: speaker_slug %}
     <li class="session" id="session-{{ session_key }}" data-date="{{ session.date }}" data-title="{{ session.title | escape }}">
       <div class="session-when">
         <time class="session-date" datetime="{{ session.date }}">{{ session.date | date: '%a, %-d %b' }}<span>{{ session.date | date: '%Y' }}</span></time>
         <span class="session-time">{{ site.data.seminar.meta.time }}</span>
       </div>
       <article class="session-body" aria-labelledby="title-{{ session_key }}">
-        <p class="session-speaker">{{ session.speaker | escape }}</p>
+        <p class="session-speaker">{{ session.speaker | escape }}{% if session.affiliation %} <span class="speaker-affiliation">({{ session.affiliation | escape }})</span>{% endif %}</p>
         <h5 class="session-title" id="title-{{ session_key }}">
           {% if session.url %}
             <a href="{{ session.url }}">{{ session.title | escape }}</a>

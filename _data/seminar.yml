@@ -38,6 +38,7 @@ schedule:
     sessions:
       - date: "2026-11-23"
         speaker: Helen Vardanyan
+        affiliation: CREST, ENSAE Paris
         title: "Assessing the quality of denoising diffusion models in Wasserstein distance: noisy score and optimal bounds"
         abstract: >-
           Generative modeling aims to produce new random examples from an unknown target
@@ -54,6 +55,7 @@ schedule:
         room: "3049"
       - date: "2026-12-07"
         speaker: Paul Guillot
+        affiliation: LPSM
         title: Online estimation of the geometric median with missing coordinates
         abstract: >-
           We consider the online estimation of the geometric median of a random vector in
@@ -80,6 +82,7 @@ schedule:
         room: "3049"
       - date: "2027-01-11"
         speaker: Ilyes Hammouda
+        affiliation: CREST, ENSAE Paris
         title: Adaptive confidence intervals for mean estimation
         abstract: >-
           We investigate the problem of uncertainty quantification in the mean estimation
@@ -99,6 +102,7 @@ schedule:
         room: "3049"
       - date: "2027-01-25"
         speaker: Antoine Roche
+        affiliation: CREST, ENSAE Paris
         title: Finite sample behavior of the maximum likelihood estimator in the Poisson model under Gaussian design
         abstract: >-
           We study the maximum likelihood estimator (MLE) of the coefficient $\beta^\star$ in
@@ -127,6 +131,7 @@ schedule:
 
       - date: "2027-02-08"
         speaker: El Houssaine Chahboun
+        affiliation: University of Warwick, ESSEC Business School
         title: On the Sample-Size Cost Benefits and Limitations of Weight-Powered SNIS
         abstract: >-
           We study whether powering the weights in self-normalized importance sampling
@@ -147,19 +152,23 @@ schedule:
         room: "3049"
 
       - date: "2027-02-22"
-        speaker: Ahmed Mehdi Inane (Université de Montréal, Mila)
+        speaker: Ahmed Mehdi Inane
+        affiliation: Université de Montréal, Mila
+        slug: ahmed-mehdi-inane-université-de-montréal-mila
         title: To be announced
         abstract: To be announced
         room: "3049"
 
       - date: "2027-03-08"
         speaker: Mael Duverger
+        affiliation: Université Paris Dauphine
         title: To be announced
         abstract: To be announced
         room: "3049"
 
       - date: "2027-03-22"
         speaker: Kessang Flamand
+        affiliation: CREST, ENSAE Paris
         title: Functional Central Limit Theorems for Stochastic Gradient Descent
         abstract: To be announced
         room: "3049"
