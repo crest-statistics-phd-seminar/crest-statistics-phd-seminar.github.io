@@ -37,7 +37,8 @@ schedule:
   - year: 2026-2027
     sessions:
       - date: "2026-11-23"
-        speaker: Helen Vardanyan
+        speaker: Elen Vardanyan
+        slug: helen-vardanyan
         affiliation: CREST, ENSAE Paris
         title: "Assessing the quality of denoising diffusion models in Wasserstein distance: noisy score and optimal bounds"
         abstract: >-
